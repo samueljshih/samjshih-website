@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { FileText, Star } from "lucide-react";
+import { FileText } from "lucide-react";
 import { BookCallButton } from "@/components/book-call-button";
 import { SectionHeader } from "@/components/section-header";
 import { useScrollReveal } from "@/hooks/use-scroll-reveal";
@@ -150,16 +150,11 @@ function VideoThumbnail({ testimonial }: { testimonial: Testimonial }) {
 
 function TestimonialCard({ testimonial }: { testimonial: Testimonial }) {
   return (
-    <article className="flex h-full flex-col rounded-2xl border border-border bg-card p-5 shadow-soft md:p-6">
+    <article className="flex h-full flex-col">
       <VideoThumbnail testimonial={testimonial} />
 
-      <div className="mt-5 flex gap-0.5" aria-label="5 out of 5 stars">
-        {[...Array(5)].map((_, i) => (
-          <Star key={i} className="h-3.5 w-3.5 fill-foreground text-foreground" />
-        ))}
-      </div>
 
-      <blockquote className="mt-3 text-[17px] leading-relaxed text-foreground/80 text-pretty">
+      <blockquote className="mt-6 text-[17px] leading-relaxed text-foreground/80 text-pretty">
         &ldquo;{testimonial.content}&rdquo;
       </blockquote>
 
@@ -209,23 +204,18 @@ export function TestimonialSection() {
   const revealRef = useScrollReveal();
 
   return (
-    <section id="testimonials" className="border-y border-border bg-card px-4 py-24 md:py-32">
-      <div className="mx-auto max-w-6xl">
+    <section id="testimonials" className="px-4 py-24 sm:px-6 md:py-36">
+      <div className="mx-auto max-w-[1280px]">
         <SectionHeader
-          eyebrow="Client stories"
-          title={
-            <>
-              Trusted by founders and <em>business owners</em>
-            </>
-          }
+          title="Trusted by founders and business owners"
         />
 
         {/* Pull quote */}
-        <figure className="mx-auto mb-16 max-w-3xl text-center">
-          <blockquote className="font-serif text-3xl leading-[1.2] text-balance md:text-[2.75rem]">
+        <figure className="mb-20 md:mb-28">
+          <blockquote className="font-serif text-[2.3rem] leading-[1.12] text-balance sm:text-5xl lg:text-[4.6rem] lg:leading-[1.06]">
             &ldquo;{pullQuote.text}&rdquo;
           </blockquote>
-          <figcaption className="mt-7 flex items-center justify-center gap-3">
+          <figcaption className="mt-9 flex items-center gap-4">
             <Image
               src={pullQuote.image}
               alt={pullQuote.author}
@@ -241,11 +231,11 @@ export function TestimonialSection() {
         </figure>
 
         {/* Stats */}
-        <dl className="mx-auto mb-16 grid max-w-3xl grid-cols-3 divide-x divide-border border-y border-border md:mb-20">
+        <dl className="mb-20 grid grid-cols-3 gap-6 md:mb-28">
           {stats.map((stat) => (
-            <div key={stat.label} className="px-2 py-6 text-center">
+            <div key={stat.label} className="border-t border-foreground/20 pt-5">
               <dt className="sr-only">{stat.label}</dt>
-              <dd className="font-serif text-5xl md:text-6xl">{stat.value}</dd>
+              <dd className="font-serif text-4xl md:text-7xl">{stat.value}</dd>
               <dd className="mt-1 text-sm text-muted-foreground md:text-base">{stat.label}</dd>
             </div>
           ))}
@@ -263,18 +253,18 @@ export function TestimonialSection() {
           <p className="mt-4 text-center text-sm text-muted-foreground md:hidden">Swipe to see more →</p>
 
           {/* Flex-wrap so an odd last row stays centered */}
-          <div className="hidden flex-wrap justify-center gap-6 md:flex">
+          <div className="hidden flex-wrap gap-x-10 gap-y-20 md:flex">
             {testimonials.map((testimonial) => (
-              <div key={testimonial.name} className="md:w-[calc(50%-0.75rem)] lg:w-[calc((100%-3rem)/3)]">
+              <div key={testimonial.name} className="md:w-[calc(50%-1.25rem)] lg:w-[calc((100%-5rem)/3)]">
                 <TestimonialCard testimonial={testimonial} />
               </div>
             ))}
           </div>
         </div>
 
-        <div className="mt-16 text-center">
-          <p className="font-serif text-4xl">Have an idea of your own?</p>
-          <p className="mx-auto mt-2 mb-8 max-w-md text-lg text-muted-foreground">
+        <div className="mt-20 md:mt-28">
+          <p className="font-serif text-4xl md:text-5xl">Have an idea of your own?</p>
+          <p className="mt-3 mb-8 max-w-md text-lg text-muted-foreground">
             Let&apos;s talk it through. 20 minutes, no pressure.
           </p>
           <BookCallButton />

@@ -10,7 +10,7 @@ type BrowserChromeProps = {
 /** A browser window outline with an address bar. Children fill the 2:1 page area. */
 export function BrowserChrome({ url, className = "", children }: BrowserChromeProps) {
   return (
-    <div className={`overflow-hidden rounded-xl border border-border bg-card ${className}`}>
+    <div className={`on-paper overflow-hidden rounded-xl border border-border bg-card ${className}`}>
       <div className="flex h-7 items-center gap-3 border-b border-border bg-muted/60 px-3">
         <div className="flex gap-1.5" aria-hidden>
           <span className="h-2 w-2 rounded-full bg-foreground/15" />

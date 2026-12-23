@@ -13,15 +13,19 @@ export function FloatingCta() {
     const update = () => setVisible(pastHero && !bookingInView);
 
     const onScroll = () => {
-      pastHero = window.scrollY > 600;
+      pastHero = window.scrollY > (document.getElementById("projects")?.offsetTop ?? 600);
       update();
     };
-    // Hide while the booking widget itself is on screen.
-    const observer = new IntersectionObserver(([entry]) => {
-      bookingInView = entry.isIntersecting;
+    // Hide while the booking widget or the footer (which has its own button) is on screen.
+    const inView = new Set<Element>();
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => (entry.isIntersecting ? inView.add(entry.target) : inView.delete(entry.target)));
+      bookingInView = inView.size > 0;
       update();
     });
     if (booking) observer.observe(booking);
+    const footer = document.querySelector("footer");
+    if (footer) observer.observe(footer);
 
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });

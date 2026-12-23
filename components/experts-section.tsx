@@ -16,12 +16,12 @@ export function ExpertsSection() {
   const top25 = projects.find((p) => p.title === "Top 25 Strategy Lab")!;
 
   return (
-    <section id="experts" className="border-t border-border bg-card px-4 py-24 md:py-32">
-      <div ref={revealRef} className="reveal-stagger mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-2 lg:gap-16">
+    <section id="experts" className="px-4 py-24 sm:px-6 md:py-36">
+      <div ref={revealRef} className="reveal-stagger mx-auto grid max-w-[1280px] items-center gap-14 lg:grid-cols-2 lg:gap-16">
         <div>
-          <div className="section-eyebrow">For coaches and consultants</div>
-          <h2 className="font-serif text-[2.6rem] leading-[1.06] text-balance md:text-6xl">
-            Turn your expertise into an <em>app</em> your clients use.
+          <div className="mb-5 text-lg text-primary">For coaches and consultants</div>
+          <h2 className="section-title section-title-sm">
+            Turn your expertise into an app your clients use.
           </h2>
           <p className="mt-5 text-xl leading-relaxed text-muted-foreground text-pretty">
             You already have a method that works. I turn it into an AI-powered tool that profiles clients, gives
@@ -49,7 +49,7 @@ export function ExpertsSection() {
           </div>
           <div className="mt-5 flex items-start justify-between gap-4">
             <div>
-              <p className="text-[13px] font-medium uppercase tracking-[0.14em] text-muted-foreground">Case study</p>
+              <p className="text-base text-muted-foreground">Case study</p>
               <h3 className="mt-1.5 text-xl font-medium">Top 25 Strategy Lab</h3>
               <p className="mt-1.5 text-base leading-relaxed text-muted-foreground">
                 An admissions coach&apos;s roadmap, turned into an app that grades each student&apos;s profile and

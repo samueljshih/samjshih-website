@@ -1,16 +1,17 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
-import { Instrument_Serif } from "next/font/google";
+import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
-const instrumentSerif = Instrument_Serif({
-  weight: "400",
-  style: ["normal", "italic"],
-  subsets: ["latin"],
-  variable: "--font-instrument-serif",
+const newsreader = localFont({
+  src: "./fonts/Newsreader-Medium.ttf",
+  weight: "500",
+  variable: "--font-newsreader",
   display: "swap",
+  fallback: ["Georgia", "serif"],
+  adjustFontFallback: "Times New Roman",
 });
 
 const title = "Sam Shih - Turn Your Idea Into a Product";
@@ -34,6 +35,8 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport: Viewport = { themeColor: "#1a677b" };
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -41,7 +44,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`font-sans ${GeistSans.variable} ${GeistMono.variable} ${instrumentSerif.variable}`}>
+      <body className={`font-sans ${GeistSans.variable} ${GeistMono.variable} ${newsreader.variable}`}>
         {children}
         <Analytics />
       </body>

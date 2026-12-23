@@ -22,7 +22,7 @@ export function BookCallButton({
     <a
       href="#calendly"
       onClick={onClick}
-      className={`group inline-flex items-center justify-center gap-2 rounded-full bg-primary font-medium text-primary-foreground shadow-soft transition-colors duration-200 hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${sizes[size]} ${className}`}
+      className={`group inline-flex items-center justify-center gap-2 rounded-full bg-cta font-medium text-cta-foreground shadow-soft transition-colors duration-200 hover:bg-cta-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cta ${sizes[size]} ${className}`}
     >
       {label}
       <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
