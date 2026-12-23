@@ -6,6 +6,7 @@ import { FileText } from "lucide-react";
 import { BookCallButton } from "@/components/book-call-button";
 import { SectionHeader } from "@/components/section-header";
 import { useScrollReveal } from "@/hooks/use-scroll-reveal";
+import { PlayBadge } from "@/components/play-badge";
 
 const stats = [
   { value: "10+", label: "Products & systems shipped" },
@@ -138,11 +139,7 @@ function VideoThumbnail({ testimonial }: { testimonial: Testimonial }) {
       />
       <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
       <div className="absolute inset-0 flex items-center justify-center">
-        <div className="flex h-14 w-14 items-center justify-center rounded-full bg-white/95 shadow-lift transition-transform duration-300 group-hover/video:scale-105">
-          <svg className="ml-0.5 h-5 w-5 text-foreground" fill="currentColor" viewBox="0 0 24 24" aria-hidden>
-            <path d="M8 5v14l11-7z" />
-          </svg>
-        </div>
+        <PlayBadge />
       </div>
     </button>
   );

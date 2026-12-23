@@ -9,43 +9,51 @@ const MEDIA = "https://pub-8df9c4a659eb4415ad44935d3f6fa9c5.r2.dev";
 
 export const automationDojo: CoursePage = {
   hero: {
-    badge: "Free access, limited time",
-    headline: "Build Your First AI Workflow This Weekend",
+    byline: {
+      photo: "/assets/sam-headshot-teal.jpg",
+      name: "Free course by Sam Shih",
+      meta: "3 workflows · 1 weekend · No coding",
+    },
+    headline: { lead: "Build your first AI workflow", fill: "this weekend" },
     subheadline:
-      "Get free access to Automation Launchpad and the Coding Blueprint Course, originally $100+. No coding required. No tech degree needed.",
+      "Get free access to Automation Launchpad and the Coding Blueprint, originally $100+. No coding required. No tech degree needed.",
     video: {
       src: `${MEDIA}/automation_launchpad_final_video_compress.mp4`,
+      poster: "/courses/automation-dojo/hero-poster.jpg",
       caption: "Sam introduces Automation Launchpad and the workflows you build in it.",
     },
-    included: ["Automation Launchpad", "Coding Blueprint Course", "Lifetime updates"],
+    included: ["Automation Launchpad", "Coding Blueprint", "Lifetime updates"],
     note: "I'll email you the course link and a code for free access.",
   },
   workflows: {
     title: "What you build",
-    lede: "Three working systems for your business, connected with tools you already use, plus a bonus course.",
+    lede: "Three working systems for your business, built with tools you already use. Here is one lead going through all three.",
     items: [
       {
         label: "System 1",
         title: "The Smart Lead Tracker",
         description:
           "Google Form responses flow straight into Google Sheets, and ChatGPT adds a short summary of each lead so you see who they are and what they need.",
+        tools: ["Google Forms", "Sheets", "ChatGPT"],
       },
       {
         label: "System 2",
         title: "The Instant Responder",
         description:
           "When a new lead hits your sheet, ChatGPT drafts a personal reply and Gmail sends it automatically, with a link to book a call.",
+        tools: ["Sheets", "ChatGPT", "Gmail"],
       },
       {
         label: "System 3",
         title: "The Daily Ops Digest",
         description:
           "A scheduled email each day that sums up your new leads and suggests one next action, so you never dig through the sheet.",
+        tools: ["Sheets", "ChatGPT", "Gmail"],
       },
     ],
     bonus: {
       label: "Bonus",
-      title: "The Coding Blueprint Course",
+      title: "The Coding Blueprint",
       description:
         "Learn the developer mindset without becoming a developer. Make simple fixes, follow basic logic and talk clearly with developers.",
       tag: "Originally a $100 course. Now included free.",
@@ -65,6 +73,7 @@ export const automationDojo: CoursePage = {
         name: "Lia Garvin",
         video: {
           src: `${MEDIA}/lia_garvin.mp4`,
+          poster: "/courses/automation-dojo/lia-poster.jpg",
           caption: "Lia Garvin, team management consultant, on the call prep agent Sam built for her.",
         },
       },
@@ -72,6 +81,7 @@ export const automationDojo: CoursePage = {
         name: "Coach Denney Choi",
         video: {
           src: `${MEDIA}/denney_testimonial_linkedin.mp4`,
+          poster: "/courses/automation-dojo/denney-poster.jpg",
           caption: "Coach Denney Choi of Baem Jiu Jitsu on the lead follow-up system Sam built for his gym.",
         },
       },
