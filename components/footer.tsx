@@ -1,12 +1,14 @@
 import { BookCallButton } from "@/components/book-call-button";
 import { Logo } from "@/components/logo";
 import { SunriseScene } from "@/components/sunrise-scene";
+import { AUTOMATION_DOJO_PATH } from "@/lib/courses/automation-dojo";
 
 const navLinks = [
-  { href: "#projects", label: "Work" },
-  { href: "#testimonials", label: "Clients" },
-  { href: "#process", label: "Process" },
-  { href: "#about", label: "About" },
+  { href: "/#projects", label: "Work" },
+  { href: "/#testimonials", label: "Clients" },
+  { href: "/#process", label: "Process" },
+  { href: "/#about", label: "About" },
+  { href: AUTOMATION_DOJO_PATH, label: "Free Automation Course" },
 ];
 
 export function Footer() {
@@ -19,7 +21,7 @@ export function Footer() {
           <p className="mt-5 mb-9 max-w-md text-xl leading-relaxed">
             Tell me what you&apos;re imagining. I&apos;ll help you find the simplest way to bring it to life.
           </p>
-          <BookCallButton />
+          <BookCallButton href="/#calendly" />
         </div>
 
         <div className="on-teal flex flex-col gap-6 text-base md:flex-row md:items-end md:justify-between">
