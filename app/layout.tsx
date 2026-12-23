@@ -1,15 +1,17 @@
 import type { Metadata, Viewport } from "next";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
-import { Newsreader } from "next/font/google";
+import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
-const newsreader = Newsreader({
-  style: ["normal", "italic"],
-  subsets: ["latin"],
+const newsreader = localFont({
+  src: "./fonts/Newsreader-Medium.ttf",
+  weight: "500",
   variable: "--font-newsreader",
   display: "swap",
+  fallback: ["Georgia", "serif"],
+  adjustFontFallback: "Times New Roman",
 });
 
 const title = "Sam Shih - Turn Your Idea Into a Product";

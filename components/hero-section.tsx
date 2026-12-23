@@ -94,7 +94,10 @@ export function HeroSection() {
       set("--sun", String(1 + open * (W > 1023 ? 1.5 : 1.2)));
       set("--fall", `${W > 1023 ? open * H * 0.2 : 0}px`);
       set("--drift", String(p));
-      section.dataset.open = p > 0.001 ? "true" : "false";
+      const isOpen = p > 0.001;
+      section.dataset.open = String(isOpen);
+      // Once the hero has opened, the entrance stays finished: scrolling back up must not replay it.
+      if (isOpen) section.dataset.settled = "true";
     };
 
     const onScroll = () => {
@@ -136,7 +139,7 @@ export function HeroSection() {
             </div>
 
             <h1 className="hero-title font-serif">
-              You have the idea. <br className="hidden lg:block" />
+              You have the idea. <br className="hidden md:block" />
               <span className="hero-fill">
                 I&apos;ll turn it <br className="hidden lg:block" />
                 into a product.

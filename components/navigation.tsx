@@ -32,12 +32,15 @@ export function Navigation() {
   }, []);
 
   const close = () => setIsOpen(false);
-  const solid = scrolled || isOpen;
 
   return (
     <nav
       className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 ${
-        solid ? "border-transparent bg-background/85 backdrop-blur-md" : "border-transparent bg-transparent"
+        isOpen
+          ? "border-border bg-background"
+          : scrolled
+            ? "border-transparent bg-background/85 backdrop-blur-md"
+            : "border-transparent bg-transparent"
       }`}
     >
       <div className="mx-auto max-w-[1280px] px-4 sm:px-6">

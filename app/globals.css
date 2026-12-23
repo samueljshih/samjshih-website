@@ -378,7 +378,7 @@
 }
 .app-card > * { display: block; }
 .app-card strong {
-  font: 550 16cqw/1 var(--font-newsreader), Georgia, serif;
+  font: 500 16cqw/1 var(--font-newsreader), Georgia, serif;
   letter-spacing: -0.03em;
 }
 .app-sub {
@@ -418,9 +418,9 @@
   visibility: hidden;
 }
 .hero[data-open="true"] .hero-open { visibility: visible; }
-.hero[data-open="true"] .art-phone,
-.hero[data-open="true"] .art-wire,
-.hero[data-open="true"] .art-paper { animation: none; }
+.hero[data-settled] .art-phone,
+.hero[data-settled] .art-wire,
+.hero[data-settled] .art-paper { animation: none; }
 .hero-open-ui {
   position: absolute;
   left: var(--sx);
@@ -622,6 +622,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .hero-art *,
+  .hero-art path,
   .hero-fill,
   .path-line::before,
   .reveal-up,
