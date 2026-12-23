@@ -2,9 +2,11 @@
 
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { useState, useEffect } from "react";
+import { usePathname } from "next/navigation";
 import { Logo } from "@/components/logo";
 import { BookCallButton } from "@/components/book-call-button";
 import { CAREER_WORLD_URL } from "@/lib/career-world";
+import { AUTOMATION_DOJO_PATH } from "@/lib/courses/automation-dojo";
 
 type NavLink = { href: string; label: string; external?: boolean };
 
@@ -15,6 +17,7 @@ const links: NavLink[] = [
   { href: "/#process", label: "Process" },
   { href: "/#pricing", label: "Pricing" },
   { href: "/#about", label: "About" },
+  { href: AUTOMATION_DOJO_PATH, label: "Courses" },
   { href: CAREER_WORLD_URL, label: "Play", external: true },
 ];
 
@@ -24,6 +27,9 @@ const externalProps = { target: "_blank", rel: "noopener noreferrer" };
 export function Navigation() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const pathname = usePathname();
+  /** Page links (not "/#section" ones) mark themselves current on their own page. */
+  const current = (href: string) => (href === pathname ? ("page" as const) : undefined);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 16);
@@ -56,7 +62,8 @@ export function Navigation() {
                 key={href}
                 href={href}
                 {...(external && externalProps)}
-                className="inline-flex items-center gap-1 py-3 text-[15px] text-muted-foreground transition-colors hover:text-foreground"
+                aria-current={current(href)}
+                className="inline-flex items-center gap-1 py-3 text-[15px] text-muted-foreground transition-colors hover:text-foreground aria-[current=page]:text-foreground"
               >
                 {label}
                 {external && <ArrowUpRight className="h-3.5 w-3.5" />}
@@ -82,6 +89,7 @@ export function Navigation() {
                 key={href}
                 href={href}
                 {...(external && externalProps)}
+                aria-current={current(href)}
                 onClick={close}
                 className="inline-flex items-center gap-1.5 py-2.5 text-xl text-foreground"
               >

@@ -1,7 +1,7 @@
 /** The landscape from the app mockup. Everything is placed from the CSS variables
  *  --sx --sy --sw --sh (the phone screen's box inside the hero), so the copy inside the
  *  phone and the full-screen copy line up exactly. */
-const WAVES = [
+export const WAVES = [
   {
     color: "#5e9ca6",
     top: 0.33,

@@ -5,6 +5,8 @@
  */
 export type CourseVideo = {
   src: string;
+  /** A still from the video, shown before it plays. */
+  poster: string;
   /** Read by screen readers in place of the video. */
   caption: string;
 };
@@ -13,6 +15,8 @@ export type CourseWorkflow = {
   label: string;
   title: string;
   description: string;
+  /** Apps the step connects, shown above its screen. */
+  tools?: string[];
 };
 
 export type CourseTestimonial = {
@@ -27,8 +31,9 @@ export type CourseFaq = {
 
 export type CoursePage = {
   hero: {
-    badge: string;
-    headline: string;
+    byline: { photo: string; name: string; meta: string };
+    /** The headline's last words fill with ink, like the homepage promise. */
+    headline: { lead: string; fill: string };
     subheadline: string;
     video: CourseVideo;
     /** What the visitor gets, listed above the signup form. */

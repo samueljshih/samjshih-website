@@ -575,13 +575,25 @@
   .price-table > * + *:not(.on-teal):not(.on-teal + *) { border-left: 1px solid var(--border); }
 }
 
-/* ─── Course page hero ───
-   One video element: after the signup card on phones, so the form is near
-   the top, and beside the copy and card on wide screens. */
+/* ─── Course page ─── */
+/* Hero: one video element, after the signup card on phones so the form is
+   near the top, and beside the copy and card on wide screens. */
 .course-hero {
   display: grid;
   gap: 2.5rem;
   grid-template-areas: "copy" "card" "video";
+}
+.course-title {
+  margin-top: 1.75rem;
+  font-size: clamp(2.7rem, 11vw, 4.6rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.course-card { animation: courseRise 1s 0.2s var(--ease-out-expo) backwards; }
+.course-frame { animation: courseRise 1.2s 0.4s var(--ease-out-expo) backwards; }
+@keyframes courseRise {
+  from { opacity: 0; transform: translateY(24px); }
 }
 @media (min-width: 1024px) {
   .course-hero {
@@ -591,6 +603,186 @@
     grid-template-areas: "copy video" "card video";
     align-items: start;
   }
+  .course-title { font-size: min(5.2vw, 4.9rem); }
+}
+
+/* Scroll story: the stage pins while one lead moves through each workflow.
+   --p (whole story) and --local (current step) come from useScrollStory. */
+.story {
+  position: relative;
+  height: calc(100svh + var(--steps) * 85svh);
+}
+.story-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 640px;
+  display: grid;
+  /* The window grows up to a comfortable size, then the stage centers. */
+  grid-template-rows: auto minmax(0, 36rem);
+  align-content: center;
+  gap: 1.25rem;
+  padding: 5rem 1rem 1.5rem;
+}
+.story-steps { display: grid; }
+.story-steps > li {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.5s, transform 0.6s var(--ease-out-expo);
+}
+.story-steps > li[data-state="active"] { opacity: 1; transform: none; }
+.story-steps > li[data-state="after"] { transform: translateY(-10px); }
+.story-side {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  min-height: 0;
+}
+.story-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  animation: storyFade 0.5s var(--ease-out-expo);
+}
+@keyframes storyFade {
+  from { opacity: 0; transform: translateY(6px); }
+}
+.story-window {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--card);
+  box-shadow: var(--shadow-lift);
+}
+.story-body {
+  position: relative;
+  flex: 1;
+  min-height: 22rem;
+}
+.story-screen {
+  --t: 0;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  padding: 1.25rem;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.45s, transform 0.6s var(--ease-out-expo);
+}
+.story-screen[data-state="active"] { --t: var(--local, 0); opacity: 1; transform: none; }
+.story-screen[data-state="after"] { --t: 1; transform: translateY(-14px); }
+.story-screen[data-state="shown"] { --t: 1; position: relative; opacity: 1; transform: none; }
+.story-bars {
+  display: grid;
+  grid-template-columns: repeat(var(--steps), 1fr);
+  gap: 0.5rem;
+}
+.story-bars span {
+  position: relative;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--border);
+}
+.story-bars span::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--tokyo-teal);
+  transform-origin: left;
+  transform: scaleX(clamp(0, calc(var(--p, 0) * var(--steps) - var(--i)), 1));
+}
+@media (min-width: 640px) {
+  .story-stage { padding-inline: 1.5rem; }
+  .story-screen { padding: 1.75rem; }
+}
+@media (min-width: 1024px) {
+  .story-stage {
+    grid-template-columns: 0.85fr 1.15fr;
+    grid-template-rows: none;
+    align-items: center;
+    column-gap: 4rem;
+    padding: 5.5rem 1.5rem 2.5rem;
+  }
+  .story-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 2.25rem;
+  }
+  .story-steps > li,
+  .story-steps > li[data-state] {
+    grid-area: auto;
+    transform: none;
+    opacity: 0.32;
+    padding-left: 1.5rem;
+    border-left: 2px solid var(--border);
+    transition: opacity 0.5s, border-color 0.5s;
+  }
+  .story-steps > li[data-state="active"] { opacity: 1; border-color: var(--tokyo-teal); }
+  .story-side { height: min(36rem, 100%); }
+}
+
+/* Short phones: the screen carries the story, so only the step's name stays above it. */
+@media (max-width: 1023px) and (max-height: 760px) {
+  .story-stage { gap: 1rem; padding-top: 4.75rem; }
+  .story-steps p:last-child,
+  .story-short-hide { display: none; }
+}
+
+/* Pieces of a story screen appear as its progress --t crosses --a to --b.
+   .at fades up; .at-wipe writes itself left to right behind a soft edge. */
+.at,
+.at-wipe {
+  --k: clamp(0, calc((var(--t, 1) - var(--a)) / (var(--b) - var(--a))), 1);
+}
+.at {
+  opacity: var(--k);
+  transform: translateY(calc((1 - var(--k)) * 8px));
+}
+.at-wipe {
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(var(--k) * 140% - 40%), transparent calc(var(--k) * 140%));
+  mask-image: linear-gradient(90deg, #000 calc(var(--k) * 140% - 40%), transparent calc(var(--k) * 140%));
+}
+
+/* FAQ answers glide open where the browser can animate to auto height. */
+.faq { interpolate-size: allow-keywords; }
+.faq-item::details-content {
+  block-size: 0;
+  overflow: clip;
+  transition: block-size 0.45s var(--ease-out-expo), content-visibility 0.45s allow-discrete;
+}
+.faq-item[open]::details-content { block-size: auto; }
+
+/* Closing band: the homepage's sea, rising under the signup. */
+.course-sea {
+  position: absolute;
+  inset: auto 0 0;
+  height: 8rem;
+  pointer-events: none;
+}
+.course-sea > div {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  flex-direction: column;
+}
+.course-sea > div::after {
+  content: "";
+  flex: 1;
+  margin-top: -1px;
+  background: currentColor;
+}
+.course-sea svg {
+  display: block;
+  width: 100%;
+  height: 4rem;
 }
 
 /* ─── Footer ─── */

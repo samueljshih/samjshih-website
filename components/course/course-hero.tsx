@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import Image from "next/image";
 import { Check } from "lucide-react";
 import type { CoursePage } from "@/lib/courses/types";
 
@@ -9,22 +10,37 @@ type CourseHeroProps = {
 };
 
 export function CourseHero({ hero, action }: CourseHeroProps) {
+  const { byline, headline } = hero;
+
   return (
-    <section className="px-4 pt-28 pb-20 sm:px-6 md:pt-36 md:pb-28">
+    <section className="px-4 pt-24 pb-20 sm:px-6 md:pt-32 md:pb-28">
       <div className="course-hero mx-auto max-w-[1280px]">
         <div className="[grid-area:copy]">
-          <p className="inline-flex items-center gap-2 rounded-full bg-secondary px-4 py-1.5 text-sm font-medium">
-            <span className="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden />
-            {hero.badge}
-          </p>
-          <h1 className="section-title section-title-sm mt-6">{hero.headline}</h1>
+          <div className="flex items-center gap-4">
+            <Image
+              src={byline.photo}
+              alt=""
+              width={128}
+              height={128}
+              priority
+              className="h-14 w-14 flex-shrink-0 rounded-full object-cover lg:h-16 lg:w-16"
+            />
+            <p className="leading-snug">
+              <span className="font-serif text-xl lg:text-2xl">{byline.name}</span>
+              <span className="mt-0.5 block text-[15px] text-muted-foreground">{byline.meta}</span>
+            </p>
+          </div>
+          <h1 className="course-title font-serif">
+            {headline.lead} <span className="hero-fill">{headline.fill}</span>
+          </h1>
           <p className="mt-6 max-w-xl text-xl leading-relaxed text-muted-foreground text-pretty">{hero.subheadline}</p>
         </div>
 
-        <div className="[grid-area:video] lg:self-center">
+        <div className="course-frame [grid-area:video] lg:self-center">
           <div className="aspect-video overflow-hidden rounded-2xl bg-muted shadow-lift">
             <video
               src={hero.video.src}
+              poster={hero.video.poster}
               autoPlay
               loop
               muted
@@ -37,7 +53,7 @@ export function CourseHero({ hero, action }: CourseHeroProps) {
           </div>
         </div>
 
-        <div className="rounded-2xl border border-border bg-card p-6 shadow-soft [grid-area:card] sm:p-8 lg:max-w-xl">
+        <div className="course-card rounded-2xl border border-border bg-card p-6 shadow-soft [grid-area:card] sm:p-8 lg:max-w-xl">
           <p className="text-sm font-medium text-muted-foreground">Included free</p>
           <ul className="mt-3 mb-6 space-y-2">
             {hero.included.map((item) => (
