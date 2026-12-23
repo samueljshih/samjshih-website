@@ -9,11 +9,12 @@ import { CAREER_WORLD_URL } from "@/lib/career-world";
 type NavLink = { href: string; label: string; external?: boolean };
 
 const links: NavLink[] = [
-  { href: "#projects", label: "Work" },
-  { href: "#testimonials", label: "Clients" },
-  { href: "#process", label: "Process" },
-  { href: "#pricing", label: "Pricing" },
-  { href: "#about", label: "About" },
+  // "/#" so the links also work from pages other than the homepage.
+  { href: "/#projects", label: "Work" },
+  { href: "/#testimonials", label: "Clients" },
+  { href: "/#process", label: "Process" },
+  { href: "/#pricing", label: "Pricing" },
+  { href: "/#about", label: "About" },
   { href: CAREER_WORLD_URL, label: "Play", external: true },
 ];
 
@@ -45,7 +46,7 @@ export function Navigation() {
     >
       <div className="mx-auto max-w-[1280px] px-4 sm:px-6">
         <div className="flex h-16 items-center justify-between">
-          <a href="#hero" aria-label="Sam J Shih, back to top" onClick={close}>
+          <a href="/#hero" aria-label="Sam J Shih, back to top" onClick={close}>
             <Logo />
           </a>
 
@@ -61,7 +62,7 @@ export function Navigation() {
                 {external && <ArrowUpRight className="h-3.5 w-3.5" />}
               </a>
             ))}
-            <BookCallButton label="Book a call" size="md" />
+            <BookCallButton label="Book a call" size="md" href="/#calendly" />
           </div>
 
           <button
@@ -88,7 +89,7 @@ export function Navigation() {
                 {external && <ArrowUpRight className="h-4 w-4 text-muted-foreground" />}
               </a>
             ))}
-            <BookCallButton label="Book a call" className="mt-3 w-full" onClick={close} />
+            <BookCallButton label="Book a call" href="/#calendly" className="mt-3 w-full" onClick={close} />
           </div>
         )}
       </div>
