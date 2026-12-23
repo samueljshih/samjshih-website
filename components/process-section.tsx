@@ -33,8 +33,8 @@ export function ProcessSection() {
           lede="No technical background needed. You bring the vision, I handle the rest and keep you in the loop."
         />
         <ol ref={revealRef} className="path-line grid gap-x-10 gap-y-12 lg:grid-cols-4">
-          {steps.map((step, i) => (
-            <li key={step.title} className="path-step" style={{ transitionDelay: `${0.25 + i * 0.3}s` }}>
+          {steps.map((step) => (
+            <li key={step.title} className="path-step">
               <span className="path-dot" aria-hidden />
               <h3 className="font-serif text-[1.75rem] leading-tight">{step.title}</h3>
               <p className="mt-3 max-w-sm text-lg leading-relaxed text-muted-foreground">{step.description}</p>
