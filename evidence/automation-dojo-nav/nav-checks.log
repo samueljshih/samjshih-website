@@ -1,0 +1,15 @@
+PASS home 1024: one row, gap to logo 91px, overflow 0
+PASS home 1024: Courses aria-current=null color=rgb(74, 96, 104)
+PASS home 1280: one row, gap to logo 347px, overflow 0
+PASS home 1280: Courses aria-current=null color=rgb(74, 96, 104)
+PASS home 1440: one row, gap to logo 347px, overflow 0
+PASS home 1440: Courses aria-current=null color=rgb(74, 96, 104)
+PASS dojo 1024: one row, gap to logo 91px, overflow 0
+PASS dojo 1024: Courses aria-current=page color=rgb(20, 50, 60)
+PASS dojo 1280: one row, gap to logo 347px, overflow 0
+PASS dojo 1280: Courses aria-current=page color=rgb(20, 50, 60)
+PASS dojo 1440: one row, gap to logo 347px, overflow 0
+PASS dojo 1440: Courses aria-current=page color=rgb(20, 50, 60)
+PASS mobile menu Courses opens http://localhost:4317/automation-dojo
+PASS mobile menu marks Courses current on course page
+PASS desktop Courses opens http://localhost:4317/automation-dojo
