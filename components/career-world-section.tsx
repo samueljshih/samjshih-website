@@ -25,19 +25,18 @@ export function CareerWorldSection() {
   const videoRef = useAutoplayInView();
 
   return (
-    <section id="career-world" className="px-4 pb-24 md:pb-32">
+    <section id="career-world" className="px-4 py-24 sm:px-6 md:py-36">
       <div
         ref={revealRef}
-        className="reveal-up mx-auto max-w-6xl rounded-3xl border border-border bg-card p-5 shadow-soft sm:p-10 lg:p-12"
+        className="reveal-up mx-auto max-w-[1280px]"
       >
-        <div className="flex flex-col items-center gap-6 pt-3 text-center sm:pt-0 lg:flex-row lg:items-end lg:justify-between lg:gap-14 lg:text-left">
-          <div className="lg:max-w-xl">
-            <div className="section-eyebrow">Just for fun</div>
-            <h2 className="font-serif text-[2.6rem] leading-[1.06] text-balance md:text-6xl">
-              My career, as a world you can <em>walk through</em>.
+        <div className="grid gap-x-16 gap-y-6 lg:grid-cols-[1.35fr_1fr] lg:items-end">
+          <div className="">
+            <h2 className="section-title">
+              My career, as a world you can walk through
             </h2>
           </div>
-          <div className="max-w-xl lg:max-w-sm lg:pb-1.5">
+          <div className="max-w-xl lg:pb-2">
             <p className="text-xl leading-relaxed text-muted-foreground text-pretty">
               I built my resume as a small 3D world. Walk from UC Irvine to today, catch a car, a plane and a cable
               car along the way, and see what I learned at each stop.
@@ -61,7 +60,7 @@ export function CareerWorldSection() {
           rel="noopener noreferrer"
           tabIndex={-1}
           aria-hidden
-          className="mt-9 block rounded-2xl shadow-soft transition-[transform,box-shadow] duration-500 ease-[var(--ease-out-expo)] hover:-translate-y-1 hover:shadow-lift lg:mt-12"
+          className="mt-12 block rounded-2xl shadow-soft transition-[transform,box-shadow] duration-500 ease-[var(--ease-out-expo)] hover:-translate-y-1 hover:shadow-lift lg:mt-16"
         >
           <BrowserChrome url={CAREER_WORLD_URL} className="rounded-2xl">
             <video

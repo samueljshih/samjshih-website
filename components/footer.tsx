@@ -1,5 +1,6 @@
 import { BookCallButton } from "@/components/book-call-button";
 import { Logo } from "@/components/logo";
+import { SunriseScene } from "@/components/sunrise-scene";
 
 const navLinks = [
   { href: "#projects", label: "Work" },
@@ -10,36 +11,36 @@ const navLinks = [
 
 export function Footer() {
   return (
-    <footer className="border-t border-border px-4 pt-24 pb-28 md:pt-32 lg:pb-12">
-      <div className="mx-auto max-w-6xl">
-        <div className="mx-auto max-w-2xl text-center">
-          <h2 className="font-serif text-4xl leading-[1.08] text-balance md:text-6xl">
-            Have an idea? <em className="text-primary">Let&apos;s build it.</em>
-          </h2>
-          <p className="mx-auto mt-5 mb-9 max-w-lg text-xl text-muted-foreground">
+    <footer className="footer">
+      <SunriseScene />
+      <div className="relative mx-auto flex min-h-[inherit] max-w-[1280px] flex-col justify-between px-4 pt-24 pb-28 sm:px-6 md:pt-32 lg:pb-10">
+        <div>
+          <h2 className="section-title max-w-3xl">Have an idea? Let&apos;s build it.</h2>
+          <p className="mt-5 mb-9 max-w-md text-xl leading-relaxed">
             Tell me what you&apos;re imagining. I&apos;ll help you find the simplest way to bring it to life.
           </p>
           <BookCallButton />
         </div>
 
-        <div className="mt-24 flex flex-col items-center gap-8 border-t border-border pt-10 md:flex-row md:justify-between">
-          <Logo />
-          <ul className="flex flex-wrap justify-center gap-x-6 text-base text-muted-foreground">
-            {navLinks.map(({ href, label }) => (
-              <li key={href}>
-                <a href={href} className="inline-block py-2.5 transition-colors hover:text-foreground">
-                  {label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="mt-4 flex flex-col items-center gap-1 text-base text-muted-foreground md:flex-row md:justify-between">
-          <a href="mailto:samjshih@gmail.com" className="inline-block py-2.5 transition-colors hover:text-foreground">
-            samjshih@gmail.com
-          </a>
-          <p>San Francisco, CA · © {new Date().getFullYear()} Sam Shih</p>
+        <div className="on-teal flex flex-col gap-6 text-base md:flex-row md:items-end md:justify-between">
+          <div>
+            <Logo />
+            <a href="mailto:samjshih@gmail.com" className="mt-4 inline-block py-1 underline-offset-4 hover:underline">
+              samjshih@gmail.com
+            </a>
+          </div>
+          <div className="md:text-right">
+            <ul className="flex flex-wrap gap-x-6 md:justify-end">
+              {navLinks.map(({ href, label }) => (
+                <li key={href}>
+                  <a href={href} className="inline-block py-1 underline-offset-4 hover:underline">
+                    {label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-2 text-muted-foreground">San Francisco, CA. © {new Date().getFullYear()} Sam Shih</p>
+          </div>
         </div>
       </div>
     </footer>

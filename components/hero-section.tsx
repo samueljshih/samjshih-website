@@ -1,195 +1,208 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowRight, ArrowUpRight, Check, Star } from "lucide-react";
+import { useEffect, useRef } from "react";
 import { BookCallButton } from "@/components/book-call-button";
-import { BrowserFrame } from "@/components/browser-frame";
-import { usePointerParallax } from "@/hooks/use-pointer-parallax";
-import { CAREER_WORLD_URL } from "@/lib/career-world";
-import { projects } from "@/lib/projects";
+import { SunriseScene } from "@/components/sunrise-scene";
 
-const clientAvatars = [
-  { src: "/clients/archana.jpeg", name: "Archana Kannan" },
-  { src: "/clients/will.jpeg", name: "William Chung" },
-  { src: "/clients/lia.jpeg", name: "Lia Garvin" },
-  { src: "/clients/denney.jpeg", name: "Denney Choi" },
+const clamp = (n: number) => Math.min(1, Math.max(0, n));
+const ease = (n: number) => (n < 0.5 ? 4 * n * n * n : 1 - Math.pow(-2 * n + 2, 3) / 2);
+const between = (p: number, from: number, to: number) => clamp((p - from) / (to - from));
+
+/** Pencil strokes, in the order they get drawn. */
+const STROKES = [
+  "M44 62 C150 54 260 50 372 44",
+  "M52 54 C56 260 60 480 66 736",
+  "M366 36 C368 250 372 480 380 716",
+  "M58 728 C160 724 270 716 388 706",
+  "M88 116 C130 112 170 110 206 108",
+  "M88 146 C112 144 140 142 166 142",
+  "M84 188 H330 M90 180 V332 M324 180 V328 M84 326 C160 322 250 320 332 318",
+  "M118 226 C150 222 184 220 216 220 M118 260 C170 256 220 254 266 252",
+  "M94 384 H142 V432 H94Z M160 392 C210 388 250 386 298 384 M160 414 C190 412 220 410 254 410",
+  "M96 456 H144 V504 H96Z M162 464 C210 460 250 458 300 456 M162 486 C190 484 220 482 256 482",
+  "M98 528 H146 V576 H98Z M164 536 C210 532 250 530 302 528 M164 558 C190 556 220 554 258 554",
+  "M98 622 C180 618 260 616 344 612 V666 C260 670 180 674 100 676Z M178 648 C210 644 240 642 268 642",
 ];
 
-// Back-to-front. Position, tilt and parallax depth per card.
-const stack = [
-  { title: "Ninkata Ninjas", position: "top-0 left-0 w-[56%]", rotate: "-rotate-[5deg]", depth: 24, delay: "0s" },
-  { title: "Daddy's Dining Group", position: "top-[3%] right-0 w-[56%]", rotate: "rotate-[4deg]", depth: 20, delay: "-1.5s" },
-  { title: "Radiance Luxury Living", position: "top-[36%] -left-[1%] w-[60%]", rotate: "-rotate-[3deg]", depth: 14, delay: "-3s" },
-  { title: "Pet Meets Owner", position: "top-[33%] -right-[1%] w-[60%]", rotate: "rotate-[2deg]", depth: 10, delay: "-4.5s" },
-  { title: "Torchline AI", position: "bottom-0 left-[16%] w-[68%]", rotate: "rotate-[0.5deg]", depth: 5, delay: "-6s" },
-];
-
-function ScreenshotStack() {
-  const parallaxRef = usePointerParallax<HTMLAnchorElement>();
-
+function AppScreen() {
   return (
-    <a
-      ref={parallaxRef}
-      href="#projects"
-      aria-label="See my work"
-      className="relative mx-auto block aspect-square w-full max-w-[480px] lg:max-w-[560px]"
-    >
-      {stack.map(({ title, position, rotate, depth, delay }, i) => {
-        const project = projects.find((p) => p.title === title)!;
-        return (
-          <div key={title} data-parallax-depth={depth} className={`absolute ${position} will-change-transform`}>
-            <div className="soft-float" style={{ animationDelay: delay }}>
-              <BrowserFrame
-                url={project.url}
-                screenshot={project.screenshot}
-                title={project.title}
-                sizes="(min-width: 1024px) 420px, 80vw"
-                priority={i === stack.length - 1}
-                className={`${rotate} shadow-lift`}
-              />
-            </div>
-          </div>
-        );
-      })}
-    </a>
+    <div className="app-ui" aria-hidden>
+      <span className="app-island" />
+      <div className="app-card">
+        <span className="app-check">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M6.5 12.5l3.6 3.6 7.4-8" />
+          </svg>
+        </span>
+        <strong>You&rsquo;re live.</strong>
+        <span className="app-sub">Your app is ready</span>
+        <span className="app-button">Open app</span>
+      </div>
+    </div>
   );
 }
 
 export function HeroSection() {
-  return (
-    <section
-      id="hero"
-      className="relative flex items-center overflow-hidden px-4 pt-28 pb-20 md:pt-36 lg:min-h-[min(100svh,960px)] lg:pt-28 lg:pb-16"
-    >
-      {/* Soft wash + fine grid fading out toward the edges */}
-      <div aria-hidden className="pointer-events-none absolute inset-0">
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "radial-gradient(60% 50% at 75% 35%, rgba(29,78,216,0.08) 0%, transparent 70%), radial-gradient(50% 40% at 15% 20%, rgba(214,180,140,0.12) 0%, transparent 70%)",
-          }}
-        />
-        <div
-          className="absolute inset-0 opacity-[0.5]"
-          style={{
-            backgroundImage:
-              "linear-gradient(to right, rgba(11,27,51,0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(11,27,51,0.05) 1px, transparent 1px)",
-            backgroundSize: "56px 56px",
-            maskImage: "radial-gradient(ellipse 70% 60% at 50% 40%, black 20%, transparent 75%)",
-            WebkitMaskImage: "radial-gradient(ellipse 70% 60% at 50% 40%, black 20%, transparent 75%)",
-          }}
-        />
-      </div>
+  const sectionRef = useRef<HTMLElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const screenRef = useRef<HTMLDivElement>(null);
 
-      <div className="relative mx-auto grid w-full max-w-6xl items-center gap-16 lg:grid-cols-[1.2fr_1fr] lg:gap-12">
-        <div className="text-center lg:text-left">
-          <div className="hero-animate mb-9 flex flex-col items-center gap-5 sm:flex-row sm:justify-center sm:gap-6 lg:justify-start">
-            <div className="relative flex-shrink-0">
+  useEffect(() => {
+    const section = sectionRef.current!;
+    const stage = stageRef.current!;
+    const screen = screenRef.current!;
+    const set = (name: string, value: string) => section.style.setProperty(name, value);
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let box = { x: 0, y: 0, w: 0, h: 0, W: 0, H: 0 };
+    let frame = 0;
+
+    // Layout position, so the entrance animation doesn't affect the numbers.
+    const measure = () => {
+      let x = 0;
+      let y = 0;
+      let el: HTMLElement | null = screen;
+      while (el && el !== stage) {
+        x += el.offsetLeft + (el === screen ? 0 : el.clientLeft);
+        y += el.offsetTop + (el === screen ? 0 : el.clientTop);
+        el = el.offsetParent as HTMLElement | null;
+      }
+      box = { x, y, w: screen.offsetWidth, h: screen.offsetHeight, W: stage.clientWidth, H: stage.clientHeight };
+      set("--sx", `${box.x}px`);
+      set("--sy", `${box.y}px`);
+      set("--sw", `${box.w}px`);
+      set("--sh", `${box.h}px`);
+      set("--stage-w", `${box.W}px`);
+      set("--stage-h", `${box.H}px`);
+      update();
+    };
+
+    const update = () => {
+      frame = 0;
+      const travel = section.offsetHeight - stage.offsetHeight;
+      const p = reduced.matches || travel <= 0 ? 0 : clamp((window.scrollY - section.offsetTop) / travel);
+      const open = ease(between(p, 0.04, 0.6));
+      const keep = 1 - open;
+      const { x, y, w, h, W, H } = box;
+      set(
+        "--clip",
+        `inset(${y * keep}px ${(W - x - w) * keep}px ${(H - y - h) * keep}px ${x * keep}px round ${w * 0.125 * keep}px)`,
+      );
+      set("--ui", String(1 - between(p, 0.04, 0.2)));
+      set("--copy", String(1 - between(p, 0.1, 0.34)));
+      set("--live", String(ease(between(p, 0.46, 0.7))));
+      set("--sun", String(1 + open * (W > 1023 ? 1.5 : 1.2)));
+      set("--fall", `${W > 1023 ? open * H * 0.2 : 0}px`);
+      set("--drift", String(p));
+      section.dataset.open = p > 0.001 ? "true" : "false";
+    };
+
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(stage);
+    observer.observe(screen);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    reduced.addEventListener("change", measure);
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      reduced.removeEventListener("change", measure);
+    };
+  }, []);
+
+  return (
+    <section id="hero" ref={sectionRef} className="hero" data-open="false">
+      <div ref={stageRef} className="hero-stage">
+        <div className="hero-grid">
+          <div className="hero-copy">
+            <div className="flex items-center gap-4 lg:gap-6">
               <Image
-                src="/assets/sam-headshot-blue.jpg"
+                src="/assets/sam-headshot-teal.jpg"
                 alt="Sam Shih"
-                width={160}
-                height={160}
+                width={320}
+                height={320}
                 priority
-                className="h-32 w-32 rounded-full object-cover shadow-lift ring-[6px] ring-card sm:h-36 sm:w-36 lg:h-40 lg:w-40"
+                className="hero-portrait"
               />
-              <span
-                className="absolute right-2 bottom-2 h-5 w-5 rounded-full bg-emerald-500 ring-4 ring-background"
-                aria-hidden
-              />
+              <p className="text-base leading-snug lg:text-xl">
+                <span className="font-serif text-2xl lg:text-[2rem]">Sam Shih</span>
+                <span className="mt-1 block text-muted-foreground">Product engineer for founders</span>
+              </p>
             </div>
-            <div className="text-center sm:text-left">
-              <p className="font-serif text-3xl md:text-4xl">Hi, I&apos;m Sam Shih</p>
-              <p className="mt-1.5 text-base text-muted-foreground">Product engineer for founders</p>
-              <p className="mt-1 text-sm font-medium text-emerald-700">Taking new projects</p>
+
+            <h1 className="hero-title font-serif">
+              You have the idea. <br className="hidden lg:block" />
+              <span className="hero-fill">
+                I&apos;ll turn it <br className="hidden lg:block" />
+                into a product.
+              </span>
+            </h1>
+
+            <p className="hero-lede">
+              I design and build MVPs, web apps and AI-powered tools end to end, so you can launch, get real users and
+              grow without hiring a team.
+            </p>
+
+            <div className="mt-6 flex items-center gap-6 lg:mt-[min(2.5rem,3.5svh)] lg:gap-8">
+              <BookCallButton label="Get your free build estimate" className="max-sm:h-13 max-sm:px-6 max-sm:text-base" />
               <a
-                href={CAREER_WORLD_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group mt-3 inline-flex items-center gap-2 rounded-full border border-border bg-card py-1.5 pr-3.5 pl-1.5 text-sm font-medium text-foreground shadow-soft transition-colors hover:border-foreground/30"
+                href="#projects"
+                className="hidden text-lg font-medium underline decoration-foreground/25 underline-offset-[6px] transition-colors hover:decoration-foreground sm:inline"
               >
-                <span className="rounded-full bg-primary/10 px-2 py-1 text-xs font-semibold text-primary">New</span>
-                Play my career as a game
-                <ArrowUpRight className="h-3.5 w-3.5 text-muted-foreground transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                See my work
               </a>
             </div>
           </div>
 
-          <h1
-            className="hero-animate font-serif text-[2.75rem] leading-[1.04] sm:text-6xl lg:text-[3.6rem] xl:text-[4.1rem]"
-            style={{ animationDelay: "0.08s" }}
-          >
-            You have the idea.
-            <br />
-            I&apos;ll turn it into a <em className="text-primary">product</em>.
-          </h1>
-
-          <p
-            className="hero-animate mx-auto mt-6 max-w-xl text-xl leading-relaxed text-muted-foreground text-pretty lg:mx-0"
-            style={{ animationDelay: "0.16s" }}
-          >
-            I design and build MVPs, web apps and AI-powered tools end to end, so you can launch, get real users and
-            grow without hiring a team.
-          </p>
-
-          <ul
-            className="hero-animate mx-auto mt-6 flex max-w-xl flex-wrap justify-center gap-x-5 gap-y-2 text-base font-medium text-foreground lg:mx-0 lg:justify-start"
-            style={{ animationDelay: "0.2s" }}
-          >
-            {["Fixed price", "Clickable prototype in week 1", "Live in 6 to 8 weeks", "You own everything"].map(
-              (item) => (
-                <li key={item} className="flex items-center gap-1.5">
-                  <Check className="h-4 w-4 text-primary" strokeWidth={2} />
-                  {item}
-                </li>
-              ),
-            )}
-          </ul>
-
-          <div
-            className="hero-animate mt-9 flex flex-col items-center gap-4 sm:flex-row sm:justify-center lg:justify-start"
-            style={{ animationDelay: "0.24s" }}
-          >
-            <BookCallButton label="Get your free build estimate" className="w-full sm:w-auto" />
-            <a
-              href="#projects"
-              className="group inline-flex h-14 items-center gap-1.5 px-2 text-lg font-medium text-foreground transition-colors hover:text-primary"
-            >
-              See my work
-              <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
-            </a>
-          </div>
-
-          <div
-            className="hero-animate mt-10 flex items-center justify-center gap-3 lg:justify-start"
-            style={{ animationDelay: "0.32s" }}
-          >
-            <div className="flex flex-shrink-0 -space-x-2">
-              {clientAvatars.map(({ src, name }) => (
-                <Image
-                  key={src}
-                  src={src}
-                  alt={name}
-                  width={32}
-                  height={32}
-                  className="h-8 w-8 rounded-full border-2 border-background object-cover"
-                />
-              ))}
-            </div>
-            <div className="text-left text-base">
-              <div className="flex gap-0.5" aria-label="5 out of 5 stars">
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} className="h-3.5 w-3.5 fill-foreground text-foreground" />
+          <div className="hero-art" role="img" aria-label="A paper sketch becomes a wireframe, then a finished app that says You're live">
+            <div className="art-paper">
+              <svg viewBox="0 0 424 784" fill="none" stroke="#2c4e58" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round">
+                {STROKES.map((d, i) => (
+                  <path key={d} d={d} pathLength={1} style={{ animationDelay: `${0.25 + i * 0.1}s` }} />
                 ))}
+              </svg>
+            </div>
+            <div className="art-wire">
+              <svg viewBox="0 0 716 1226" fill="none" stroke="#d3e6ea" strokeWidth="5" strokeLinecap="round">
+                <path d="M62 150H244M62 202H188" />
+                <rect x="50" y="270" width="616" height="286" rx="26" />
+                <path d="M54 276L662 550M54 550L662 276" opacity=".45" />
+                {[618, 750, 882].map((y) => (
+                  <g key={y}>
+                    <rect x="50" y={y} width="72" height="72" rx="14" />
+                    <path d={`M166 ${y + 20}H610M166 ${y + 60}H470`} />
+                  </g>
+                ))}
+                <rect x="50" y="1046" width="616" height="104" rx="30" />
+                <path d="M232 1098H484" />
+              </svg>
+            </div>
+            <div className="art-phone">
+              <div ref={screenRef} className="art-screen">
+                <div className="art-window">
+                  <SunriseScene />
+                </div>
+                <AppScreen />
               </div>
-              <p className="mt-0.5 text-muted-foreground">Rated 5.0 by founders and business owners</p>
             </div>
           </div>
         </div>
 
-        <div className="hero-animate" style={{ animationDelay: "0.2s" }}>
-          <ScreenshotStack />
+        {/* The phone's screen, opening up to fill the page as you scroll. */}
+        <div className="hero-open" aria-hidden>
+          <SunriseScene />
+          <div className="hero-open-ui">
+            <AppScreen />
+          </div>
+          <div className="hero-live">
+            <p className="font-serif">You&rsquo;re live.</p>
+            <p>Fixed price. You own everything.</p>
+          </div>
         </div>
       </div>
     </section>

@@ -1,85 +1,122 @@
 "use client";
 
+import Image from "next/image";
+import { useRef, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
-import { BrowserFrame } from "@/components/browser-frame";
-import { SectionHeader } from "@/components/section-header";
-import { useScrollReveal } from "@/hooks/use-scroll-reveal";
 import { projects, type Project } from "@/lib/projects";
 
-// 6-column grid: two featured product builds, a row of three, then two rows of two.
-// On 2-column tablets the odd last card is centered.
-const spans = [
-  "lg:col-span-3",
-  "lg:col-span-3",
-  "lg:col-span-2",
-  "lg:col-span-2",
-  "lg:col-span-2",
-  "lg:col-span-3",
-  "lg:col-span-3",
-  "lg:col-span-3",
-  "sm:col-span-2 sm:w-[calc(50%-1rem)] sm:justify-self-center lg:col-span-3 lg:w-full lg:justify-self-stretch",
-];
+/** Each featured build sits on a color taken from its own brand. */
+const FEATURED: Record<string, { background: string; color: string }> = {
+  "Torchline AI": { background: "#17120f", color: "#fbf3ec" },
+  "Top 25 Strategy Lab": { background: "#e9e0d3", color: "#1c2b45" },
+  "Pet Meets Owner": { background: "#a51d25", color: "#fff6ea" },
+  "Radiance Luxury Living": { background: "#3b372f", color: "#f5efe3" },
+};
 
-function ProjectCard({ project }: { project: Project }) {
+const featured = Object.keys(FEATURED).map((title) => projects.find((p) => p.title === title)!);
+const rest = projects.filter((p) => !FEATURED[p.title]);
+const host = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+
+function FeaturedPanel({ project, index }: { project: Project; index: number }) {
   return (
-    <a href={project.url} target="_blank" rel="noopener noreferrer" className="group block">
-      <div className="rounded-2xl transition-[transform,box-shadow] duration-500 ease-[var(--ease-out-expo)] shadow-soft group-hover:-translate-y-1 group-hover:shadow-lift">
-        <BrowserFrame
-          url={project.url}
-          screenshot={project.screenshot}
-          title={project.title}
-          sizes="(min-width: 1024px) 560px, (min-width: 640px) 50vw, 85vw"
-          className="rounded-2xl"
-          imageClassName="transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.03]"
-        />
-      </div>
-      <div className="mt-5 flex items-start justify-between gap-4">
-        <div>
-          <p className="text-[13px] font-medium uppercase tracking-[0.14em] text-muted-foreground">{project.category}</p>
-          <h3 className="mt-1.5 text-xl font-medium">{project.title}</h3>
-          <p className="mt-1.5 text-base leading-relaxed text-muted-foreground">{project.description}</p>
+    <a
+      href={project.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="work-panel group"
+      style={{ ...FEATURED[project.title], ["--i" as string]: index }}
+    >
+      <div className="work-panel-text">
+        <h3 className="font-serif">{project.title}</h3>
+        <div className="lg:max-w-md">
+          <p className="max-w-md text-lg leading-relaxed opacity-80">{project.description}</p>
+          <p className="mt-4 inline-flex items-center gap-1.5 text-base font-medium">
+            <span className="underline decoration-current/30 underline-offset-[6px] transition-colors group-hover:decoration-current">
+              {host(project.url)}
+            </span>
+            <ArrowUpRight className="h-4 w-4" />
+          </p>
         </div>
-        <ArrowUpRight className="mt-6 h-5 w-5 flex-shrink-0 text-muted-foreground transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary" />
+      </div>
+      <div className="work-panel-shot">
+        <Image
+          src={project.screenshot}
+          alt={`${project.title} website`}
+          fill
+          loading="eager"
+          sizes="(min-width: 1024px) 1180px, 100vw"
+          className="object-cover object-top"
+        />
       </div>
     </a>
   );
 }
 
-export function EngineeringProjectsSection() {
-  const revealRef = useScrollReveal();
+function WorkIndex() {
+  const previewRef = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState<number | null>(null);
 
   return (
-    <section id="projects" className="px-4 py-24 md:py-32">
-      <div className="mx-auto max-w-6xl">
-        <SectionHeader
-          eyebrow="Selected work"
-          title={
-            <>
-              Ideas I&apos;ve helped <em>bring to life</em>
-            </>
-          }
-          lede="From AI platforms to polished marketing sites, built for real founders and businesses."
-        />
-
-        <div ref={revealRef} className="reveal-up">
-          {/* Mobile: swipe carousel */}
-          <div className="-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-5 overflow-x-auto px-4 pb-2 scrollbar-hide sm:hidden">
-            {projects.map((project) => (
-              <div key={project.title} className="w-[85vw] flex-shrink-0 snap-start">
-                <ProjectCard project={project} />
+    <div
+      className="relative mt-20 lg:mt-32"
+      onPointerMove={(e) => {
+        const area = e.currentTarget.getBoundingClientRect();
+        previewRef.current?.style.setProperty("translate", `${e.clientX - area.left}px ${e.clientY - area.top}px`);
+      }}
+      onPointerLeave={() => setActive(null)}
+    >
+      <ul className="border-b border-foreground/15">
+        {rest.map((project, i) => (
+          <li key={project.title} className="border-t border-foreground/15">
+            <a
+              href={project.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              onPointerEnter={() => setActive(i)}
+              className={`grid gap-x-8 gap-y-4 py-7 transition-opacity duration-300 lg:grid-cols-[1.2fr_1fr] lg:items-baseline lg:py-9 ${
+                active !== null && active !== i ? "lg:opacity-35" : ""
+              }`}
+            >
+              <div className="relative aspect-[2/1] overflow-hidden rounded-lg lg:hidden">
+                <Image src={project.screenshot} alt="" fill sizes="100vw" className="object-cover object-top" />
               </div>
-            ))}
-          </div>
-          <p className="mt-4 text-center text-sm text-muted-foreground sm:hidden">Swipe to see more →</p>
+              <h3 className="font-serif text-3xl lg:text-5xl">{project.title}</h3>
+              <p className="text-lg leading-relaxed text-muted-foreground">{project.description}</p>
+            </a>
+          </li>
+        ))}
+      </ul>
 
-          <div className="hidden gap-x-8 gap-y-14 sm:grid sm:grid-cols-2 lg:grid-cols-6">
-            {projects.map((project, i) => (
-              <div key={project.title} className={spans[i]}>
-                <ProjectCard project={project} />
-              </div>
-            ))}
-          </div>
+      <div ref={previewRef} aria-hidden className="work-preview" data-show={active !== null}>
+        {rest.map((project, i) => (
+          <Image
+            key={project.title}
+            src={project.screenshot}
+            alt=""
+            fill
+            sizes="420px"
+            className={`object-cover object-top transition-opacity duration-300 ${active === i ? "opacity-100" : "opacity-0"}`}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export function EngineeringProjectsSection() {
+  return (
+    <section id="projects" className="px-4 pt-24 pb-28 sm:px-6 md:pt-36 md:pb-40">
+      <div className="mx-auto max-w-[1280px]">
+        <h2 className="section-title max-w-4xl">Ideas I&apos;ve helped bring to life</h2>
+        <p className="mt-6 mb-14 max-w-xl text-xl leading-relaxed text-muted-foreground md:mb-20">
+          From AI platforms to polished marketing sites, built for real founders and businesses.
+        </p>
+        <div className="work-stack">
+          {featured.map((project, i) => (
+            <FeaturedPanel key={project.title} project={project} index={i} />
+          ))}
         </div>
+        <WorkIndex />
       </div>
     </section>
   );

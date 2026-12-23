@@ -3,7 +3,6 @@
 import { Check, ShieldCheck } from "lucide-react";
 import { SectionHeader } from "@/components/section-header";
 import { BookCallButton } from "@/components/book-call-button";
-import { useScrollReveal } from "@/hooks/use-scroll-reveal";
 
 type Plan = {
   name: string;
@@ -84,36 +83,29 @@ const promises = [
 ];
 
 export function PricingSection() {
-  const revealRef = useScrollReveal();
-
   return (
-    <section id="pricing" className="border-t border-border px-4 py-24 md:py-32">
-      <div className="mx-auto max-w-6xl">
+    <section id="pricing" className="px-4 py-24 sm:px-6 md:py-36">
+      <div className="mx-auto max-w-[1280px]">
         <SectionHeader
-          eyebrow="Pricing"
-          title={
-            <>
-              Clear prices. <em>No surprises.</em>
-            </>
-          }
+          title="Clear prices. No surprises."
           lede="Start with a Blueprint to see your idea as a clickable app. If you build with me, the fee comes off your build."
         />
 
-        <div ref={revealRef} className="reveal-stagger grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="price-table grid sm:grid-cols-2 lg:grid-cols-4">
           {plans.map((plan) => (
             <div
               key={plan.name}
-              className={`relative flex flex-col rounded-2xl border bg-card p-7 shadow-soft ${
-                plan.featured ? "border-primary ring-1 ring-primary" : "border-border"
+              className={`flex flex-col px-7 py-9 ${
+                plan.featured ? "on-teal rounded-2xl bg-background" : ""
               }`}
             >
               {plan.featured && (
-                <span className="absolute -top-3 left-7 rounded-full bg-primary px-3 py-1 text-xs font-medium text-primary-foreground">
+                <span className="order-first mb-2 text-base text-primary">
                   Recommended
                 </span>
               )}
               <h3 className="text-lg font-medium">{plan.name}</h3>
-              <p className="mt-4 font-serif text-5xl leading-none">{plan.price}</p>
+              <p className="mt-4 font-serif text-[3.2rem] leading-none">{plan.price}</p>
               <p className="mt-2 text-sm text-muted-foreground">{plan.priceNote}</p>
               <p className="mt-1 text-sm font-medium text-foreground">{plan.timeline}</p>
               <p className="mt-5 text-base leading-relaxed text-muted-foreground">{plan.description}</p>
@@ -132,16 +124,16 @@ export function PricingSection() {
           ))}
         </div>
 
-        <p className="mt-8 text-center text-base text-muted-foreground">
+        <p className="mt-12 max-w-3xl text-base text-muted-foreground">
           <span className="font-medium text-foreground">After launch:</span> Care plan $300/mo (hosting, monitoring,
           small fixes) or Product Partner $1,500/mo (new features every month). Cancel anytime.
         </p>
-        <p className="mt-2 text-center text-base text-muted-foreground">
+        <p className="mt-2 text-base text-muted-foreground">
           <span className="font-medium text-foreground">Also available:</span> websites and AI automations. Ask on the
           call.
         </p>
 
-        <div className="mx-auto mt-12 max-w-4xl rounded-2xl border border-border bg-muted/60 p-7">
+        <div className="mt-16 border-t border-foreground/20 pt-7">
           <div className="flex items-center gap-2.5">
             <ShieldCheck className="h-5 w-5 text-primary" strokeWidth={1.75} />
             <p className="font-medium">My promises</p>
@@ -155,7 +147,7 @@ export function PricingSection() {
           </ul>
         </div>
 
-        <div className="mt-12 flex flex-col items-center gap-3 text-center">
+        <div className="mt-14 flex flex-col items-start gap-4">
           <BookCallButton label="Get your free build estimate" />
           <p className="text-sm text-muted-foreground">
             50% to start, 50% at launch. Payment plans available. I take on 2 builds at a time, so start dates fill up.

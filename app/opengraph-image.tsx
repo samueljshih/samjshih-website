@@ -10,10 +10,10 @@ export const contentType = "image/png";
 export default async function OpengraphImage() {
   const root = process.cwd();
   const [serif, serifItalic, sans, headshot] = await Promise.all([
-    readFile(join(root, "app/fonts/InstrumentSerif-Regular.ttf")),
-    readFile(join(root, "app/fonts/InstrumentSerif-Italic.ttf")),
+    readFile(join(root, "app/fonts/Newsreader-Medium.ttf")),
+    readFile(join(root, "app/fonts/Newsreader-MediumItalic.ttf")),
     readFile(join(root, "node_modules/geist/dist/fonts/geist-sans/Geist-Regular.ttf")),
-    readFile(join(root, "public/assets/sam-headshot-blue.jpg")),
+    readFile(join(root, "public/assets/sam-headshot-teal.jpg")),
   ]);
   const headshotSrc = `data:image/jpeg;base64,${headshot.toString("base64")}`;
 
@@ -27,29 +27,29 @@ export default async function OpengraphImage() {
           alignItems: "center",
           justifyContent: "space-between",
           padding: "0 88px",
-          background: "#fafaf7",
-          color: "#0b1b33",
+          background: "#1a677b",
+          color: "#f4efe3",
           fontFamily: "Geist",
         }}
       >
         <div style={{ display: "flex", flexDirection: "column", maxWidth: 680 }}>
-          <div style={{ fontSize: 30, color: "#4b5565" }}>Sam Shih · Product engineer for founders</div>
-          <div style={{ display: "flex", flexDirection: "column", marginTop: 28, fontFamily: "Instrument Serif", fontSize: 76, lineHeight: 1.05 }}>
+          <div style={{ fontSize: 30, color: "#dbe8ea" }}>Sam Shih · Product engineer for founders</div>
+          <div style={{ display: "flex", flexDirection: "column", marginTop: 28, fontFamily: "Newsreader", fontWeight: 500, fontSize: 60, letterSpacing: -1.2, lineHeight: 1.12 }}>
             <span>You have the idea.</span>
             <span style={{ display: "flex" }}>
               <span>I&apos;ll turn it into a</span>
-              <span style={{ marginLeft: 18, fontStyle: "italic", color: "#1d4ed8" }}>product</span>
+              <span style={{ marginLeft: 18, fontStyle: "italic", color: "#f3e2c0" }}>product</span>
               <span>.</span>
             </span>
           </div>
-          <div style={{ marginTop: 40, fontSize: 28, color: "#4b5565" }}>samjshih.com</div>
+          <div style={{ marginTop: 40, fontSize: 28, color: "#dbe8ea" }}>samjshih.com</div>
         </div>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={headshotSrc}
           width={320}
           height={320}
-          style={{ borderRadius: 9999, border: "10px solid #ffffff", boxShadow: "0 24px 64px rgba(11,27,51,0.16)" }}
+          style={{ borderRadius: 9999, border: "10px solid #f4efe3", boxShadow: "0 24px 64px rgba(6,34,43,0.35)" }}
           alt=""
         />
       </div>
@@ -57,8 +57,8 @@ export default async function OpengraphImage() {
     {
       ...size,
       fonts: [
-        { name: "Instrument Serif", data: serif, style: "normal", weight: 400 },
-        { name: "Instrument Serif", data: serifItalic, style: "italic", weight: 400 },
+        { name: "Newsreader", data: serif, style: "normal", weight: 500 },
+        { name: "Newsreader", data: serifItalic, style: "italic", weight: 500 },
         { name: "Geist", data: sans, style: "normal", weight: 400 },
       ],
     },

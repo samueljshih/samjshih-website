@@ -18,30 +18,26 @@ export function AboutSection() {
   const revealRef = useScrollReveal();
 
   return (
-    <section id="about" className="border-t border-border bg-card px-4 py-24 md:py-32">
+    <section id="about" className="px-4 py-24 sm:px-6 md:py-36">
       <div
         ref={revealRef}
-        className="reveal-up mx-auto grid max-w-5xl items-center gap-12 md:grid-cols-[240px_1fr] md:gap-12 lg:grid-cols-[320px_1fr] lg:gap-16"
+        className="reveal-up mx-auto grid max-w-[1280px] items-center gap-12 md:grid-cols-[1fr_1.2fr] lg:gap-24"
       >
-        <div className="relative mx-auto w-full max-w-[280px] md:max-w-none">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-3xl bg-muted shadow-lift">
+        <div className="relative w-full">
+          <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-muted">
             <Image
-              src="/assets/sam_headshot_pic.png"
+              src="/assets/sam-about-teal.jpg"
               alt="Sam J Shih"
               fill
-              sizes="(min-width: 768px) 320px, 280px"
+              sizes="(min-width: 768px) 560px, 100vw"
               className="object-cover object-top"
             />
           </div>
-          <div className="absolute -bottom-4 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-border bg-card px-4 py-2 text-sm font-medium shadow-soft">
-            10+ years in tech
-          </div>
         </div>
 
-        <div className="text-center md:text-left">
-          <div className="section-eyebrow">About</div>
-          <h2 className="font-serif text-[2.6rem] leading-[1.06] md:text-6xl">
-            Hi, I&apos;m <em>Sam</em>.
+        <div>
+          <h2 className="section-title">
+            Hi, I&apos;m Sam
           </h2>
           <div className="mt-6 space-y-5 text-xl leading-relaxed text-muted-foreground">
             <p className="text-foreground">
@@ -58,7 +54,7 @@ export function AboutSection() {
             </p>
           </div>
 
-          <div className="mt-8 flex flex-wrap justify-center gap-3 md:justify-start">
+          <div className="mt-8 flex flex-wrap gap-3">
             {links.map((link) => (
               <a
                 key={link.label}
