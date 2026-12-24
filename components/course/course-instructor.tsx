@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { PlayBadge } from "@/components/play-badge";
+import { Portrait } from "@/components/portrait";
 import { useScrollReveal } from "@/hooks/use-scroll-reveal";
 import type { CoursePage, CourseTestimonial } from "@/lib/courses/types";
 
@@ -13,19 +14,14 @@ export function CourseInstructor({ instructor }: { instructor: CoursePage["instr
     <section id="instructor" className="px-4 py-24 sm:px-6 md:py-36">
       <div
         ref={revealRef}
-        className="reveal-up mx-auto grid max-w-[1280px] gap-12 md:grid-cols-[1fr_1.2fr] lg:gap-24"
+        className="reveal-up mx-auto grid max-w-[1280px] items-start gap-12 md:grid-cols-[auto_1fr] lg:gap-24"
       >
-        <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-muted">
-          <Image
-            src={instructor.photo}
-            alt={instructor.name}
-            fill
-            sizes="(min-width: 768px) 560px, 100vw"
-            className="object-cover object-top"
-          />
+        {/* The text runs much taller than the photo, so the photo stays in view beside it. */}
+        <div className="md:sticky md:top-28">
+          <Portrait src={instructor.photo} alt={instructor.name} />
         </div>
 
-        <div className="md:self-center">
+        <div>
           <h2 className="section-title section-title-sm">Meet your guide</h2>
           <p className="mt-6 text-lg">
             <span className="font-medium">{instructor.name}</span>

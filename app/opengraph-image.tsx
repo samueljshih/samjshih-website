@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
+import { SAM_HEADSHOT } from "@/lib/headshot";
 
 export const alt = "Sam Shih - You have the idea. I'll turn it into a product.";
 export const size = { width: 1200, height: 630 };
@@ -13,7 +14,7 @@ export default async function OpengraphImage() {
     readFile(join(root, "app/fonts/Newsreader-Medium.ttf")),
     readFile(join(root, "app/fonts/Newsreader-MediumItalic.ttf")),
     readFile(join(root, "node_modules/geist/dist/fonts/geist-sans/Geist-Regular.ttf")),
-    readFile(join(root, "public/assets/sam-headshot-teal.jpg")),
+    readFile(join(root, "public", SAM_HEADSHOT)),
   ]);
   const headshotSrc = `data:image/jpeg;base64,${headshot.toString("base64")}`;
 
