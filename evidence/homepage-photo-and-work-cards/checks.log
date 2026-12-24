@@ -1,0 +1,18 @@
+390 {"cards":[[356,177,true],[356,177,true],[356,177,true],[356,177,true],[356,177,true]],"overflow":0} 
+768 {"cards":[[346,172,true],[346,172,true],[346,172,true],[346,172,true],[346,172,true]],"overflow":0} 
+1024 {"cards":[[302,150,true],[302,150,true],[302,150,true],[302,150,true],[302,150,true]],"overflow":0} 
+  hover 0 {"show":"true","l":200,"r":763,"vw":1024,"op":"1"}
+  hover 1 {"show":"true","l":24,"r":587,"vw":1024,"op":"1"}
+  hover 2 {"show":"true","l":261,"r":824,"vw":1024,"op":"1"}
+  hover 4 {"show":"true","l":24,"r":587,"vw":1024,"op":"1"}
+  after leave show= false
+1440 {"cards":[[403,201,true],[403,201,true],[403,201,true],[403,201,true],[403,201,true]],"overflow":0} 
+  hover 0 {"show":"true","l":307,"r":947,"vw":1440,"op":"1"}
+  hover 1 {"show":"true","l":80,"r":720,"vw":1440,"op":"1"}
+  hover 2 {"show":"true","l":493,"r":1133,"vw":1440,"op":"1"}
+  hover 4 {"show":"true","l":80,"r":720,"vw":1440,"op":"1"}
+  after leave show= false
+390 {"src":"/assets/sam-headshot-teal.jpg w=640","w":240,"h":240,"nat":240,"overflow":0}
+768 {"src":"/assets/sam-headshot-teal.jpg w=640","w":288,"h":288,"nat":288,"overflow":0}
+1024 {"src":"/assets/sam-headshot-teal.jpg w=750","w":352,"h":352,"nat":352,"overflow":0}
+1440 {"src":"/assets/sam-headshot-teal.jpg w=750","w":352,"h":352,"nat":352,"overflow":0}
