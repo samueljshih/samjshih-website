@@ -52,36 +52,65 @@ function FeaturedPanel({ project, index }: { project: Project; index: number }) 
   );
 }
 
-function WorkIndex() {
+/** Gap between the pointer and the hover preview. */
+const PREVIEW_GAP = 24;
+/** The fixed nav's height plus breathing room, so the preview never slides under it. */
+const PREVIEW_TOP = 80;
+
+/**
+ * The smaller builds as screenshot cards. On desktop, hovering a card pops a
+ * larger preview beside the pointer, kept inside the grid's bounds.
+ */
+function WorkGrid() {
   const previewRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState<number | null>(null);
 
   return (
     <div
-      className="relative mt-20 lg:mt-32"
+      className="relative mt-20 lg:mt-28"
       onPointerMove={(e) => {
+        const preview = previewRef.current;
+        if (!preview) return;
         const area = e.currentTarget.getBoundingClientRect();
-        previewRef.current?.style.setProperty("translate", `${e.clientX - area.left}px ${e.clientY - area.top}px`);
+        const pointerX = e.clientX - area.left;
+        const { offsetWidth: width, offsetHeight: height } = preview;
+        // Right of the pointer when it fits, otherwise to its left.
+        const right = pointerX + PREVIEW_GAP;
+        const x = right + width <= area.width ? right : pointerX - PREVIEW_GAP - width;
+        // Centered on the pointer, but kept between the nav and the bottom of the screen.
+        const top = Math.min(Math.max(e.clientY - height / 2, PREVIEW_TOP), window.innerHeight - PREVIEW_GAP - height);
+        const y = top - area.top;
+        preview.style.translate = `${Math.max(0, x)}px ${y}px`;
       }}
       onPointerLeave={() => setActive(null)}
     >
-      <ul className="border-b border-foreground/15">
+      <ul className="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-8 lg:gap-y-16">
         {rest.map((project, i) => (
-          <li key={project.title} className="border-t border-foreground/15">
+          <li key={project.title}>
             <a
               href={project.url}
               target="_blank"
               rel="noopener noreferrer"
               onPointerEnter={() => setActive(i)}
-              className={`grid gap-x-8 gap-y-4 py-7 transition-opacity duration-300 lg:grid-cols-[1.2fr_1fr] lg:items-baseline lg:py-9 ${
-                active !== null && active !== i ? "lg:opacity-35" : ""
-              }`}
+              className="group block"
             >
-              <div className="relative aspect-[2/1] overflow-hidden rounded-lg lg:hidden">
-                <Image src={project.screenshot} alt="" fill sizes="100vw" className="object-cover object-top" />
+              <div className="relative aspect-[2/1] overflow-hidden rounded-xl border border-foreground/10 bg-muted shadow-soft transition-[translate,box-shadow] duration-500 ease-[var(--ease-out-expo)] group-hover:-translate-y-1 group-hover:shadow-lift">
+                <Image
+                  src={project.screenshot}
+                  alt={`${project.title} website`}
+                  fill
+                  sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
+                  className="object-cover object-top"
+                />
               </div>
-              <h3 className="font-serif text-3xl lg:text-5xl">{project.title}</h3>
-              <p className="text-lg leading-relaxed text-muted-foreground">{project.description}</p>
+              <h3 className="mt-5 font-serif text-2xl lg:text-3xl">{project.title}</h3>
+              <p className="mt-2 text-base leading-relaxed text-muted-foreground">{project.description}</p>
+              <p className="mt-3 inline-flex items-center gap-1.5 text-[15px] font-medium">
+                <span className="underline decoration-current/30 underline-offset-[6px] transition-colors group-hover:decoration-current">
+                  {host(project.url)}
+                </span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </p>
             </a>
           </li>
         ))}
@@ -94,7 +123,7 @@ function WorkIndex() {
             src={project.screenshot}
             alt=""
             fill
-            sizes="420px"
+            sizes="640px"
             className={`object-cover object-top transition-opacity duration-300 ${active === i ? "opacity-100" : "opacity-0"}`}
           />
         ))}
@@ -116,7 +145,7 @@ export function EngineeringProjectsSection() {
             <FeaturedPanel key={project.title} project={project} index={i} />
           ))}
         </div>
-        <WorkIndex />
+        <WorkGrid />
       </div>
     </section>
   );
