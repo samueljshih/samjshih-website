@@ -1,7 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import { ArrowUpRight, Instagram, Linkedin, Music } from "lucide-react";
+import { Portrait } from "@/components/portrait";
 import { useScrollReveal } from "@/hooks/use-scroll-reveal";
 
 const links = [
@@ -23,16 +23,7 @@ export function AboutSection() {
         ref={revealRef}
         className="reveal-up mx-auto grid max-w-[1280px] items-center gap-12 md:grid-cols-[auto_1fr] lg:gap-24"
       >
-        {/* The hero's headshot, so the page shows one consistent photo of Sam. */}
-        <div className="relative aspect-square w-60 overflow-hidden rounded-2xl bg-muted md:w-72 lg:w-[22rem]">
-          <Image
-            src="/assets/sam-headshot-teal.jpg"
-            alt="Sam J Shih"
-            fill
-            sizes="(min-width: 1024px) 352px, (min-width: 768px) 288px, 240px"
-            className="object-cover"
-          />
-        </div>
+        <Portrait alt="Sam J Shih" />
 
         <div>
           <h2 className="section-title">

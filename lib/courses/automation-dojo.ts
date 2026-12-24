@@ -1,3 +1,4 @@
+import { SAM_HEADSHOT } from "@/lib/headshot";
 import type { CoursePage } from "@/lib/courses/types";
 
 export const AUTOMATION_DOJO_PATH = "/automation-dojo";
@@ -10,7 +11,7 @@ const MEDIA = "https://pub-8df9c4a659eb4415ad44935d3f6fa9c5.r2.dev";
 export const automationDojo: CoursePage = {
   hero: {
     byline: {
-      photo: "/assets/sam-headshot-teal.jpg",
+      photo: SAM_HEADSHOT,
       name: "Free course by Sam Shih",
       meta: "3 workflows · 1 weekend · No coding",
     },
@@ -62,7 +63,7 @@ export const automationDojo: CoursePage = {
   instructor: {
     name: "Sam Shih",
     role: "Software engineer and automation builder",
-    photo: "/assets/sam-about-teal.jpg",
+    photo: SAM_HEADSHOT,
     bio: [
       "I've spent over a decade writing code and working in tech, and I build practical automations for clients every week.",
       "Most people don't need complex systems. They need a clear place to start. This course is that start: real examples, no overwhelm, and workflows you can finish in a weekend.",

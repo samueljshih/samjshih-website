@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef } from "react";
 import { BookCallButton } from "@/components/book-call-button";
 import { SunriseScene } from "@/components/sunrise-scene";
+import { SAM_HEADSHOT } from "@/lib/headshot";
 
 const clamp = (n: number) => Math.min(1, Math.max(0, n));
 const ease = (n: number) => (n < 0.5 ? 4 * n * n * n : 1 - Math.pow(-2 * n + 2, 3) / 2);
@@ -125,7 +126,7 @@ export function HeroSection() {
           <div className="hero-copy">
             <div className="flex items-center gap-4 lg:gap-6">
               <Image
-                src="/assets/sam-headshot-teal.jpg"
+                src={SAM_HEADSHOT}
                 alt="Sam Shih"
                 width={320}
                 height={320}
