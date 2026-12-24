@@ -1,14 +1,18 @@
+import { ArrowUpRight } from "lucide-react";
 import { BookCallButton } from "@/components/book-call-button";
 import { Logo } from "@/components/logo";
 import { SunriseScene } from "@/components/sunrise-scene";
 import { AUTOMATION_DOJO_PATH } from "@/lib/courses/automation-dojo";
+import { AI_CODING_PATH } from "@/lib/courses";
 
-const navLinks = [
+const navLinks: { href: string; label: string; newTab?: boolean }[] = [
   { href: "/#projects", label: "Work" },
   { href: "/#testimonials", label: "Clients" },
   { href: "/#process", label: "Process" },
   { href: "/#about", label: "About" },
-  { href: AUTOMATION_DOJO_PATH, label: "Free Automation Course" },
+  // Courses are standalone pages, so they open in a new tab.
+  { href: AI_CODING_PATH, label: "Intro to AI Coding", newTab: true },
+  { href: AUTOMATION_DOJO_PATH, label: "Free Automation Course", newTab: true },
 ];
 
 export function Footer() {
@@ -33,10 +37,15 @@ export function Footer() {
           </div>
           <div className="md:text-right">
             <ul className="flex flex-wrap gap-x-6 md:justify-end">
-              {navLinks.map(({ href, label }) => (
+              {navLinks.map(({ href, label, newTab }) => (
                 <li key={href}>
-                  <a href={href} className="inline-block py-1 underline-offset-4 hover:underline">
+                  <a
+                    href={href}
+                    {...(newTab && { target: "_blank", rel: "noopener noreferrer" })}
+                    className="inline-flex items-center gap-1 py-1 underline-offset-4 hover:underline"
+                  >
                     {label}
+                    {newTab && <ArrowUpRight className="h-3.5 w-3.5" />}
                   </a>
                 </li>
               ))}

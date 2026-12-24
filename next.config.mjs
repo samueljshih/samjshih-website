@@ -25,6 +25,10 @@ const nextConfig = {
   compress: true,
   poweredByHeader: false,
   generateEtags: false,
+  // The AI Coding landing page is a standalone static page, kept apart from the app's layout and styles.
+  async rewrites() {
+    return [{ source: "/ai-coding", destination: "/ai-coding/index.html" }];
+  },
 };
 
 export default nextConfig;

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { Navigation } from "@/components/navigation";
-import { Footer } from "@/components/footer";
+import { CourseHeader } from "@/components/course/course-header";
 import { CourseHero } from "@/components/course/course-hero";
 import { CourseStory } from "@/components/course/course-story";
 import { automationDojoScreens } from "@/components/course/automation-dojo-screens";
@@ -27,13 +26,12 @@ export default function AutomationDojoPage() {
 
   return (
     <main className="min-h-screen">
-      <Navigation />
+      <CourseHeader />
       <CourseHero hero={automationDojo.hero} action={signup} />
       <CourseStory workflows={automationDojo.workflows} screens={automationDojoScreens} />
       <CourseInstructor instructor={automationDojo.instructor} />
       <CourseFaq faq={automationDojo.faq} />
       <CourseCta cta={automationDojo.cta} action={signup} />
-      <Footer />
     </main>
   );
 }
