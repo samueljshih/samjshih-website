@@ -10,7 +10,8 @@ const steps = [
   },
   {
     title: "Blueprint (week 1)",
-    description: "A written scope, a clickable prototype of the key screens and a fixed price.",
+    description:
+      "A 1-week clickable prototype of the key screens. 100% credited to the build. Full refund if you don't love it.",
   },
   {
     title: "Build (6 to 8 weeks)",
