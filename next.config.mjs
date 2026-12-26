@@ -25,9 +25,9 @@ const nextConfig = {
   compress: true,
   poweredByHeader: false,
   generateEtags: false,
-  // The AI Coding landing page is a standalone static page, kept apart from the app's layout and styles.
+  // Keep the original static course URL working.
   async rewrites() {
-    return [{ source: "/ai-coding", destination: "/ai-coding/index.html" }];
+    return [{ source: "/ai-coding/index.html", destination: "/ai-coding" }];
   },
 };
 
