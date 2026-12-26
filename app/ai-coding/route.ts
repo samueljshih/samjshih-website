@@ -12,7 +12,7 @@ export async function GET() {
     alt: "Sam at a Yahoo event during his time on the search editorial team",
     width: 756,
     height: 680,
-    sizes: "(max-width: 448px) 90vw, 400px",
+    sizes: "(max-width: 448px) 75vw, 336px",
   });
   const image = `<img width="${props.width}" height="${props.height}" alt="${props.alt}"
     loading="${props.loading}" decoding="${props.decoding}" sizes="${props.sizes}" srcset="${props.srcSet}" src="${props.src}">`;
