@@ -15,7 +15,6 @@ const links: NavLink[] = [
   { href: "/#projects", label: "Work" },
   { href: "/#testimonials", label: "Clients" },
   { href: "/#process", label: "Process" },
-  { href: "/#pricing", label: "Pricing" },
   { href: "/#about", label: "About" },
 ];
 
